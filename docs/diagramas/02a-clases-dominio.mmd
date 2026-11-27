@@ -1,0 +1,44 @@
+classDiagram
+  direction TB
+  class Usuario {
+    -Long id
+    -String nombre
+    -String correo
+    -Rol rol
+    -boolean activo
+  }
+  class Recurso {
+    -Long id
+    -String nombre
+    -TipoRecurso tipo
+    -String descripcion
+    -String ubicacion
+    -EstadoRecurso estado
+    +estaDisponible() boolean
+  }
+  class Reserva {
+    -Long id
+    -LocalDateTime fechaInicio
+    -LocalDateTime fechaFin
+    -String motivo
+    -EstadoReserva estado
+    -LocalDateTime fechaCreacion
+    +solapaCon(Reserva) boolean
+    +duracionHoras() double
+  }
+  class HistorialReserva {
+    -EstadoReserva estadoAnterior
+    -EstadoReserva estadoNuevo
+    -LocalDateTime fechaCambio
+  }
+  class Notificacion {
+    -String mensaje
+    -LocalDateTime fecha
+    -EstadoReserva estadoReserva
+  }
+  Usuario "1" --> "*" Reserva : solicita
+  Recurso "1" --> "*" Reserva : es reservado en
+  Reserva "1" --> "*" HistorialReserva : registra
+  Usuario "1" --> "*" HistorialReserva : responsable
+  Reserva "1" --> "*" Notificacion : genera
+  Usuario "1" --> "*" Notificacion : recibe

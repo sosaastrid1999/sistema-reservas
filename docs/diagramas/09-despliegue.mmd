@@ -1,0 +1,13 @@
+flowchart TB
+  subgraph PC["Equipo del usuario (Windows / macOS / Linux)"]
+    subgraph JVM["JVM - Java 17"]
+      jar["sistema-reservas-1.0.0.jar<br/>(aplicación de consola)"]
+      heap[("Memoria heap<br/>repositorios en memoria")]
+    end
+    term["Terminal"]
+  end
+  term -->|stdin / stdout| jar
+  jar --> heap
+  futuro["Fase 2 (propuesto): servidor de BD relacional<br/>PostgreSQL / MySQL"]
+  jar -.->|JDBC, reemplazo de los repositorios en memoria| futuro
+  style futuro stroke-dasharray: 5 5

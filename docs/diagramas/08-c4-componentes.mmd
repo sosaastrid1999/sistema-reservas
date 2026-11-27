@@ -1,0 +1,43 @@
+flowchart TB
+  subgraph PRES["Capa de presentación"]
+    main["Main / Interfaz de consola"]
+  end
+  subgraph APP["Capa de aplicación"]
+    direction TB
+    subgraph CMD["Comandos (escritura)"]
+      ucs["UsuarioCommandService"]
+      rcs["RecursoCommandService"]
+      vcs["ReservaCommandService"]
+    end
+    subgraph QRY["Consultas (lectura)"]
+      uqs["UsuarioQueryService"]
+      rqs["RecursoQueryService"]
+      vqs["ReservaQueryService"]
+      rep["ReporteQueryService"]
+      nqs["NotificacionQueryService"]
+    end
+    perm["PoliticaPermisos"]
+    pub["PublicadorEventosReserva (Observer)"]
+    nobs["NotificacionObserver + Notificador* (Factory Method)"]
+  end
+  subgraph DOM["Capa de dominio"]
+    ent["Entidades: Usuario, Recurso, Reserva, HistorialReserva, Notificacion<br/>Excepciones de negocio"]
+    repo["Interfaces Repository"]
+  end
+  subgraph INF["Capa de infraestructura"]
+    mem["Repositorios en memoria"]
+  end
+  cont["Contenedor (raíz de composición / DI)"]
+  main --> CMD
+  main --> QRY
+  CMD --> perm
+  QRY --> perm
+  vcs --> pub
+  pub --> nobs
+  CMD --> repo
+  QRY --> repo
+  nobs --> repo
+  CMD --> ent
+  mem -.implementa.-> repo
+  cont -.crea e inyecta.-> CMD
+  cont -.crea e inyecta.-> mem

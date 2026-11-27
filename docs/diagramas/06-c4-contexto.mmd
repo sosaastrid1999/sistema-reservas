@@ -1,0 +1,11 @@
+flowchart TB
+  sol["Solicitante<br/>[Persona]<br/>Pide y consulta reservas"]
+  res["Responsable<br/>[Persona]<br/>Aprueba o rechaza"]
+  adm["Administrador<br/>[Persona]<br/>Gestiona usuarios y recursos"]
+  sis["Sistema de Gestión de Recursos y Reservas<br/>[Sistema de software]<br/>Administra recursos, reservas, notificaciones y reportes"]
+  mail["Servicio de correo / calendario<br/>[Sistema externo - futuro, fase 3]"]
+  sol -->|Solicita y consulta| sis
+  res -->|Aprueba / rechaza| sis
+  adm -->|Administra| sis
+  sis -.->|Enviaría notificaciones| mail
+  style mail stroke-dasharray: 5 5

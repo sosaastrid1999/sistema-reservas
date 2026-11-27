@@ -1,0 +1,58 @@
+classDiagram
+  direction TB
+  class ReservaCommandService {
+    +crear(CrearReservaCommand) Reserva
+    +aprobar(GestionarReservaCommand) Reserva
+    +rechazar(GestionarReservaCommand) Reserva
+    +cancelar(GestionarReservaCommand) Reserva
+  }
+  class ReservaQueryService {
+    +consultarPorEstado()
+    +consultarPorUsuario()
+    +consultarPorRecurso()
+    +consultarHistorial()
+  }
+  class ReporteQueryService {
+    +reservasPorEstado()
+    +reservasPorUsuario()
+    +utilizacionDeRecursos()
+    +recursosMasSolicitados()
+  }
+  class PoliticaPermisos {
+    +autorizar(actorId, Operacion) Usuario
+  }
+  class ReservaRepository {
+    <<interface>>
+    +save()
+    +findAprobadasPorRecurso()
+  }
+  class ReservaRepositoryMemoria
+  class PublicadorEventosReserva {
+    +suscribir(ReservaObserver)
+    +publicar(CambioEstadoReserva)
+  }
+  class ReservaObserver {
+    <<interface>>
+    +alCambiarEstado(evento)
+  }
+  class NotificacionObserver
+  class NotificadorReserva {
+    <<abstract>>
+    +crear(evento) Notificacion
+    #construirMensaje(Reserva)* String
+  }
+  class NotificadorAprobada
+  class NotificadorRechazada
+  class NotificadorCancelada
+  ReservaCommandService ..> ReservaRepository : usa
+  ReservaCommandService ..> PoliticaPermisos : usa
+  ReservaCommandService ..> PublicadorEventosReserva : publica
+  ReservaQueryService ..> ReservaRepository : usa
+  ReporteQueryService ..> ReservaRepository : usa
+  ReservaRepositoryMemoria ..|> ReservaRepository
+  PublicadorEventosReserva o--> ReservaObserver
+  NotificacionObserver ..|> ReservaObserver
+  NotificacionObserver --> NotificadorReserva : crea con
+  NotificadorAprobada --|> NotificadorReserva
+  NotificadorRechazada --|> NotificadorReserva
+  NotificadorCancelada --|> NotificadorReserva

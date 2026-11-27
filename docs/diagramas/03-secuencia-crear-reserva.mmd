@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor S as Solicitante
+  participant UI as Main / Interfaz
+  participant CS as ReservaCommandService
+  participant P as PoliticaPermisos
+  participant RR as RecursoRepository
+  participant R as Reserva (dominio)
+  participant RV as ReservaRepository
+  participant H as HistorialRepository
+  S->>UI: solicita reserva (recurso, inicio, fin, motivo)
+  UI->>CS: crear(CrearReservaCommand)
+  CS->>P: autorizar(actorId, CREAR_RESERVA)
+  P-->>CS: Usuario actor
+  CS->>RR: findById(recursoId)
+  RR-->>CS: Recurso
+  CS->>CS: ¿recurso DISPONIBLE? (RN-03)
+  CS->>R: new Reserva(...) valida fin > inicio (RN-02)
+  CS->>RV: save(reserva) estado PENDIENTE
+  CS->>H: save(null -> PENDIENTE)
+  CS-->>UI: Reserva PENDIENTE
+  UI-->>S: confirmación

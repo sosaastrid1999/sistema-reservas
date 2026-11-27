@@ -1,0 +1,48 @@
+erDiagram
+  USUARIO ||--o{ RESERVA : solicita
+  RECURSO ||--o{ RESERVA : "es reservado"
+  RESERVA ||--o{ HISTORIAL_RESERVA : registra
+  USUARIO ||--o{ HISTORIAL_RESERVA : "es responsable"
+  RESERVA ||--o{ NOTIFICACION : genera
+  USUARIO ||--o{ NOTIFICACION : recibe
+  USUARIO {
+    bigint id PK
+    varchar nombre
+    varchar correo UK
+    varchar rol
+    boolean activo
+  }
+  RECURSO {
+    bigint id PK
+    varchar nombre
+    varchar tipo
+    varchar descripcion
+    varchar ubicacion
+    varchar estado
+  }
+  RESERVA {
+    bigint id PK
+    bigint usuario_id FK
+    bigint recurso_id FK
+    timestamp fecha_inicio
+    timestamp fecha_fin
+    varchar motivo
+    varchar estado
+    timestamp fecha_creacion
+  }
+  HISTORIAL_RESERVA {
+    bigint id PK
+    bigint reserva_id FK
+    varchar estado_anterior
+    varchar estado_nuevo
+    timestamp fecha_cambio
+    bigint usuario_responsable_id FK
+  }
+  NOTIFICACION {
+    bigint id PK
+    bigint usuario_id FK
+    bigint reserva_id FK
+    varchar mensaje
+    timestamp fecha
+    varchar estado_reserva
+  }

@@ -1,0 +1,33 @@
+sequenceDiagram
+  actor RS as Responsable
+  participant UI as Main / Interfaz
+  participant CS as ReservaCommandService
+  participant P as PoliticaPermisos
+  participant RV as ReservaRepository
+  participant H as HistorialRepository
+  participant EV as PublicadorEventosReserva
+  participant NO as NotificacionObserver
+  participant NF as NotificadorAprobada (Factory Method)
+  participant NR as NotificacionRepository
+  RS->>UI: aprobar reserva
+  UI->>CS: aprobar(GestionarReservaCommand)
+  CS->>P: autorizar(actorId, APROBAR_RESERVA)
+  alt rol sin permiso
+    P-->>CS: AccesoDenegadoException (RN-05)
+  end
+  CS->>RV: findById(reservaId)
+  CS->>CS: estado PENDIENTE y recurso DISPONIBLE (RN-03, RN-07)
+  CS->>RV: findAprobadasPorRecurso(recursoId)
+  CS->>CS: reserva.solapaCon(aprobada)?
+  alt hay solape
+    CS-->>UI: ConflictoHorarioException (RN-04)
+  else sin solape
+    CS->>RV: save(estado APROBADA)
+    CS->>H: save(PENDIENTE -> APROBADA) (RN-08)
+    CS->>EV: publicar(CambioEstadoReserva)
+    EV->>NO: alCambiarEstado(evento)
+    NO->>NF: crear(evento)
+    NF-->>NO: Notificacion
+    NO->>NR: save(notificacion) (RN-09)
+    CS-->>UI: Reserva APROBADA
+  end

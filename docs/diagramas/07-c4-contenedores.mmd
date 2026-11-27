@@ -1,0 +1,8 @@
+flowchart TB
+  usr["Usuarios<br/>[Persona]"]
+  subgraph SIS["Sistema de Gestión de Recursos y Reservas"]
+    app["Aplicación de consola Java 17<br/>[Contenedor: JVM]<br/>Capas: presentación, aplicación, dominio, infraestructura"]
+    mem[("Almacén en memoria<br/>[Estructuras de datos en la JVM]<br/>Usuarios, recursos, reservas, historial, notificaciones")]
+  end
+  usr -->|Usa por consola| app
+  app -->|Lee y escribe vía interfaces Repository| mem

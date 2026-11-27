@@ -1,0 +1,21 @@
+flowchart LR
+  adm([Administrador])
+  sol([Solicitante])
+  res([Responsable])
+  subgraph SISTEMA["Sistema de Gestión de Recursos y Reservas"]
+    direction TB
+    u1(Registrar y consultar usuarios)
+    u2(Registrar, modificar y cambiar estado de recursos)
+    u3(Consultar recursos disponibles)
+    u4(Crear solicitud de reserva)
+    u5(Consultar reservas propias)
+    u6(Consultar reservas por estado o recurso)
+    u7(Aprobar o rechazar reserva)
+    u8(Cancelar reserva)
+    u9(Ver reportes)
+    u10(Recibir notificaciones)
+  end
+  adm --- u1 & u2 & u3 & u4 & u5 & u6 & u8 & u9
+  sol --- u3 & u4 & u5 & u8 & u10
+  res --- u3 & u6 & u7 & u8 & u9
+  u7 -. "include: validar disponibilidad" .-> u6
